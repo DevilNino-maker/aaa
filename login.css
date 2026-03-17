@@ -1,0 +1,97 @@
+/* BODY */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+
+    background: url("https://preview.redd.it/i-took-a-screen-shot-edited-it-into-a-wallpaper-from-song-v0-nz9igbkdiaz61.jpg?width=640&crop=smart&auto=webp&s=82ad092cf6efa7b0d0c4c0aa850572a912df8887")
+    center/cover no-repeat fixed;
+}
+
+/* BLUR OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+
+    z-index: 0; /* FIXED */
+}
+
+/* LOGIN BOX */
+.auth-box {
+    position: fixed; /* FIXED */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 320px;
+    max-width: 90%;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    padding: 30px;
+    border-radius: 10px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+
+    text-align: center;
+
+    z-index: 1; /* above blur */
+}
+
+/* INPUTS */
+.auth-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #111;
+    color: white;
+}
+
+/* BUTTON */
+.auth-box button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+
+    background: #00ff66;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SWITCH TEXT */
+.switch {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.switch span {
+    color: #00ff66;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .auth-box {
+        width: 90%; /* FIXED class name */
+        padding: 20px;
+    }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Store | Break Point MC</title>
+
+    <link rel="stylesheet" href="css/store.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<header>
+    <h1 class="logo">Break Point MC</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="store.html">Store</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+
+<div class="category-bar">
+
+    <button data-cat="ranks">Ranks</button>
+    <button data-cat="tags">Tags</button>
+    <button data-cat="crates">Crates</button>
+    <button data-cat="abilities">Abilities</button>
+    <button data-cat="seasonal">Seasonal Drops</button>
+
+    <input type="text" id="search" placeholder="Search item">
+    <button id="searchBtn">🔍</button>
+
+</div>
+
+
+<h2 class="popular-title">Most Popular</h2>
+<div id="popularItem" class="popular"></div>
+
+<div class="store-grid" id="storeGrid"></div>
+
+
+<!-- ✅ SINGLE MODULE SCRIPT -->
+<script type="module">
+    import { loadCategory, searchItem } from './js/store.js';
+    import { auth } from './js/firebase.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Category buttons
+    document.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            loadCategory(btn.dataset.cat);
+        });
+    });
+
+    // Search button
+    document.getElementById("searchBtn")
+        .addEventListener("click", searchItem);
+
+    // Auth Guard (FIXED)
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = "login.html";
+        }
+    });
+</script>
+
+</body>
+</html>

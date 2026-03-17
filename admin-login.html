@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="admin-login">
+
+    <h2>Admin Login</h2>
+
+    <input id="adminEmail" type="email" placeholder="Admin Email" required>
+
+    <input id="adminPassword" type="password" placeholder="Password" required>
+
+    <button id="adminLoginBtn">Login</button>
+
+</div>
+
+<!-- Admin script -->
+<script type="module">
+    import { adminLogin } from './js/admin.js';
+
+    document.getElementById("adminLoginBtn")
+        .addEventListener("click", adminLogin);
+</script>
+
+</body>
+
+</html>

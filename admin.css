@@ -1,0 +1,220 @@
+/* PAGE BACKGROUND */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+
+    background: url("https://preview.redd.it/i-took-a-screen-shot-edited-it-into-a-wallpaper-from-song-v0-nz9igbkdiaz61.jpg?width=640&crop=smart&auto=webp&s=82ad092cf6efa7b0d0c4c0aa850572a912df8887") center/cover no-repeat fixed;
+}
+
+
+/* BLUR OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* FIX: cleaner than top/left/width/height */
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+
+    z-index: -1;
+}
+
+
+/* LOGIN BOX */
+.admin-login {
+    width: 320px;
+    max-width: 90%; /* FIX: responsive */
+
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* INPUTS */
+.admin-login input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 6px;
+
+    outline: none;
+}
+
+
+/* LOGIN BUTTON */
+.admin-login button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+
+    background: #00ff9d;
+    border: none;
+    border-radius: 6px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.admin-login button:hover {
+    transform: scale(1.05);
+    background: #00d684;
+}
+
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px;
+    background: #000;
+}
+
+
+/* NAV BUTTONS */
+nav {
+    display: flex;
+    flex-wrap: wrap; /* FIX */
+    gap: 5px;
+}
+
+nav button {
+    padding: 10px 20px;
+
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: white;
+    color: black;
+}
+
+
+/* TABS */
+.tab {
+    display: none;
+    padding: 30px;
+}
+
+.tab.active {
+    display: block;
+}
+
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+
+
+/* BUTTON */
+.addBtn {
+    background: #00ff66;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* POPUPS */
+.overlay {
+    position: fixed;
+    inset: 0; /* FIX */
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay.active {
+    display: flex; /* FIX: needed to show popup */
+}
+
+
+/* POPUP */
+.popup {
+    background: black;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    max-width: 90%; /* FIX */
+}
+
+.popup input,
+.popup select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+
+    background: #111;
+    border: none;
+    color: white;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    /* FIX: these classes may not exist but kept safe */
+    .server-status {
+        font-size: 18px;
+    }
+
+    .store-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .login-box {
+        width: 90%;
+        margin-top: 80px;
+    }
+
+    #sidepanel {
+        width: 80%;
+    }
+}

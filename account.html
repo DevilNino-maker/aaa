@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Account</title>
+
+    <link rel="stylesheet" href="./css/account.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="account-container">
+
+    <!-- PROFILE SECTION -->
+    <div class="profile-section">
+
+        <div class="profile-pic">
+            <img src="assets/default-profile.png" id="profilePic">
+
+            <div class="edit-icon" id="editPicBtn">✏</div>
+
+            <input type="file" id="profileInput" accept="image/*" hidden>
+        </div>
+
+        <div class="username-box">
+            <label>Minecraft Username</label>
+
+            <div class="input-row">
+                <input id="mcUsername" class="username-input" placeholder="Enter Minecraft Username">
+
+                <button class="save-btn" id="saveUsernameBtn">Save</button>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- ACCOUNT INFO -->
+    <div class="info-section">
+
+        <!-- EMAIL -->
+        <div class="info-box">
+            <label>Email</label>
+
+            <div class="email-display">
+                <span id="userEmail"></span>
+            </div>
+
+            <button class="change-email-btn" id="changeEmailBtn">
+                Change Email
+            </button>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="info-box">
+            <label>Password</label>
+
+            <div class="password-input">
+                <input id="passwordField" type="password" readonly>
+
+                <button class="eye-btn" id="togglePasswordBtn">👁</button>
+            </div>
+
+            <button class="change-password-btn" id="changePasswordBtn">
+                Change Password
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FIXED: JS module with event listeners -->
+<script type="module">
+    import {
+        changeProfilePic,
+        saveUsername,
+        changeEmail,
+        togglePassword,
+        changePassword
+    } from './js/account.js';
+
+    document.getElementById("editPicBtn").addEventListener("click", changeProfilePic);
+    document.getElementById("saveUsernameBtn").addEventListener("click", saveUsername);
+    document.getElementById("changeEmailBtn").addEventListener("click", changeEmail);
+    document.getElementById("togglePasswordBtn").addEventListener("click", togglePassword);
+    document.getElementById("changePasswordBtn").addEventListener("click", changePassword);
+</script>
+
+</body>
+
+</html>

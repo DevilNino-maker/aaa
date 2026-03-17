@@ -1,0 +1,243 @@
+/* PAGE BACKGROUND */
+body {
+    background: radial-gradient(circle at center, #0b1a2a, #02060b);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* FIX: better than height */
+    margin: 0;
+    color: white;
+}
+
+
+/* MAIN ACCOUNT PANEL */
+.account-container {
+    width: 900px;
+    max-width: 95%; /* FIX: responsive */
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 0 25px #0c6cff33;
+}
+
+
+/* PROFILE SECTION */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap; /* FIX: prevents overflow on small screens */
+}
+
+
+/* PROFILE IMAGE */
+.profile-pic {
+    position: relative;
+}
+
+.profile-pic img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #0c6cff;
+    box-shadow: 0 0 15px #0c6cff;
+    object-fit: cover; /* FIX: prevents stretched images */
+}
+
+.edit-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #0c6cff;
+    color: white;
+    padding: 6px;
+    border-radius: 50%;
+    font-size: 12px;
+    opacity: 0;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.profile-pic:hover .edit-icon {
+    opacity: 1;
+}
+
+
+/* USERNAME BOX */
+.username-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.username-box label {
+    color: #9fc7ff;
+    font-size: 14px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; /* FIX */
+}
+
+
+/* USERNAME INPUT */
+.username-input {
+    background: #0a0a0a;
+    border: 1px solid #0c6cff;
+    border-radius: 6px;
+    padding: 12px;
+    width: 260px;
+    max-width: 100%; /* FIX */
+    color: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+.username-input:focus {
+    border-color: #4ea1ff;
+    box-shadow: 0 0 8px #0c6cff;
+}
+
+
+/* SAVE BUTTON */
+.save-btn {
+    background: #0c6cff;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-btn:hover {
+    box-shadow: 0 0 10px #0c6cff;
+    transform: translateY(-1px);
+}
+
+
+/* DIVIDER */
+.divider {
+    border: none;
+    height: 2px;
+    background: #0c6cff;
+    opacity: 0.4;
+    margin: 35px 0;
+}
+
+
+/* INFO SECTION */
+.info-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap; /* FIX: mobile support */
+}
+
+
+/* INFO BOX */
+.info-box {
+    width: 45%;
+    min-width: 260px; /* FIX: prevents squishing */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-box label {
+    color: #9fc7ff;
+    font-size: 14px;
+}
+
+
+/* EMAIL DISPLAY */
+.email-display {
+    border-bottom: 2px solid #0c6cff;
+    padding: 6px;
+    width: 240px;
+    max-width: 100%; /* FIX */
+    color: white;
+    font-size: 15px;
+}
+
+
+/* CHANGE EMAIL BUTTON */
+.change-email-btn {
+    background: #111;
+    border: 1px solid #0c6cff;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 150px;
+}
+
+.change-email-btn:hover {
+    background: #0c6cff;
+    box-shadow: 0 0 10px #0c6cff;
+}
+
+
+/* PASSWORD INPUT AREA */
+.password-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap; /* FIX */
+}
+
+
+/* PASSWORD FIELD */
+.password-input input {
+    background: #0a0a0a;
+    border: 1px solid #0c6cff;
+    border-radius: 6px;
+    padding: 10px;
+    width: 220px;
+    max-width: 100%; /* FIX */
+    color: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+.password-input input:focus {
+    box-shadow: 0 0 8px #0c6cff;
+}
+
+
+/* EYE BUTTON */
+.eye-btn {
+    background: #0c6cff;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+}
+
+.eye-btn:hover {
+    box-shadow: 0 0 10px #0c6cff;
+}
+
+
+/* CHANGE PASSWORD BUTTON */
+.change-password-btn {
+    background: #111;
+    border: 1px solid #0c6cff;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 160px;
+}
+
+.change-password-btn:hover {
+    background: #0c6cff;
+    box-shadow: 0 0 10px #0c6cff;
+}

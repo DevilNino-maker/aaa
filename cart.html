@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Cart | Break Point MC</title>
+
+    <link rel="stylesheet" href="css/cart.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<header>
+    <h1>Break Point MC</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="store.html">Store</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+
+<div class="cart-container" id="cartContainer"></div>
+
+
+<div class="total-box">
+    <h2>Total: $<span id="totalPrice">0</span></h2>
+
+    <button class="checkout" id="checkoutBtn">Checkout</button>
+</div>
+
+
+<!-- CHECKOUT POPUP -->
+<div class="overlay" id="overlay">
+    <div class="popup">
+
+        <span class="close" id="closeCheckoutBtn">✕</span>
+
+        <h2>Checkout</h2>
+
+        <input id="mcusername" placeholder="Enter Minecraft Username">
+        <input id="coupon" placeholder="Add Coupon">
+
+        <button id="nextPaymentBtn">Next</button>
+
+    </div>
+</div>
+
+
+<!-- PAYMENT CONFIRM POPUP -->
+<div class="overlay" id="paymentPopup">
+    <div class="popup">
+
+        <h2>Payment Confirmed</h2>
+
+        <p>Join the game to receive your item.</p>
+        <p>If you don't receive it, open a ticket.</p>
+
+        <a href="#" class="discordBtn">Join Discord</a>
+
+        <button id="closePaymentBtn">Close</button>
+
+    </div>
+</div>
+
+
+<!-- ✅ SINGLE MODULE SCRIPT (clean way) -->
+<script type="module">
+    import {
+        openCheckout,
+        closeCheckout,
+        nextPayment,
+        closePayment
+    } from './js/cart.js';
+
+    import { auth } from './js/firebase.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Event listeners
+    document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
+    document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckout);
+    document.getElementById("nextPaymentBtn").addEventListener("click", nextPayment);
+    document.getElementById("closePaymentBtn").addEventListener("click", closePayment);
+
+    // Auth guard (FIXED)
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = "login.html";
+        }
+    });
+</script>
+
+</body>
+
+</html>

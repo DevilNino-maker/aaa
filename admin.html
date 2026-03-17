@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Firebase Modular Scripts -->
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/admin.js"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<header>
+    <h1>Break Point MC Admin</h1>
+
+    <nav>
+        <button data-tab="items">Add/Edit Items</button>
+        <button data-tab="coupons">Coupons</button>
+        <button data-tab="orders">Order History</button>
+        <button data-tab="logs">Admin Logs</button>
+    </nav>
+</header>
+
+
+<!-- ITEMS -->
+<section id="items" class="tab active">
+    <h2>Items</h2>
+    <button class="addBtn" id="addItemBtn">Add Item</button>
+    <div id="adminItems"></div>
+</section>
+
+
+<!-- COUPONS -->
+<section id="coupons" class="tab">
+    <h2>Coupons</h2>
+    <button class="addBtn" id="addCouponBtn">Add Coupon</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Discount</th>
+                <th>Created</th>
+                <th>Expiry</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody id="couponTable"></tbody>
+    </table>
+</section>
+
+
+<!-- ORDERS -->
+<section id="orders" class="tab">
+    <h2>Order History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Username</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Discounted</th>
+            </tr>
+        </thead>
+        <tbody id="orderTable"></tbody>
+    </table>
+</section>
+
+
+<!-- LOGS -->
+<section id="logs" class="tab">
+    <h2>Admin Logs</h2>
+    <ul id="logList"></ul>
+</section>
+
+
+<!-- ITEM POPUP -->
+<div class="overlay" id="itemPopup">
+    <div class="popup">
+        <h3>Add Item</h3>
+
+        <input id="itemName" placeholder="Item Name">
+        <input id="itemPrice" type="number" placeholder="Price">
+        <input id="itemImage" placeholder="Image URL">
+
+        <select id="itemCategory">
+            <option value="ranks">Ranks</option>
+            <option value="tags">Tags</option>
+            <option value="crates">Crates</option>
+            <option value="abilities">Abilities</option>
+            <option value="seasonal">Seasonal</option>
+        </select>
+
+        <select id="itemRarity">
+            <option value="">None</option>
+            <option value="common">Common</option>
+            <option value="rare">Rare</option>
+            <option value="epic">Epic</option>
+            <option value="mythic">Mythic</option>
+            <option value="legendary">Legendary</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="popularItem">
+            Most Popular
+        </label>
+
+        <button id="confirmItem">Confirm</button>
+        <button id="closeItemPopup">Close</button>
+    </div>
+</div>
+
+
+<!-- COUPON POPUP -->
+<div class="overlay" id="couponPopup">
+    <div class="popup">
+        <h3>Add Coupon</h3>
+
+        <input id="couponName" placeholder="Name">
+        <input id="couponDiscount" type="number" placeholder="Discount %">
+        <input id="couponExpiry" type="date">
+
+        <select id="couponCategory">
+            <option value="all">All Categories</option>
+            <option value="rank">Ranks</option>
+            <option value="crate">Crates</option>
+            <option value="key">Keys</option>
+        </select>
+
+        <button id="createCoupon">Create</button>
+        <button id="closeCouponPopup">Close</button>
+    </div>
+</div>
+
+
+<!-- FIX: JS event binding -->
+<script type="module">
+    import {
+        openTab,
+        openAddItem,
+        closePopup,
+        addItem,
+        openCouponPopup,
+        closeCoupon,
+        addCoupon
+    } from './js/admin.js';
+
+    // Tab switching
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            openTab(btn.dataset.tab);
+        });
+    });
+
+    // Item popup
+    document.getElementById("addItemBtn").addEventListener("click", openAddItem);
+    document.getElementById("closeItemPopup").addEventListener("click", closePopup);
+    document.getElementById("confirmItem").addEventListener("click", addItem);
+
+    // Coupon popup
+    document.getElementById("addCouponBtn").addEventListener("click", openCouponPopup);
+    document.getElementById("closeCouponPopup").addEventListener("click", closeCoupon);
+    document.getElementById("createCoupon").addEventListener("click", addCoupon);
+</script>
+
+</body>
+</html>

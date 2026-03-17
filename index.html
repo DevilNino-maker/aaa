@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Break Point Mc</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="css/index.css">
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js" defer></script>
+
+<!-- Custom Scripts -->
+<script type="module" src="js/firebase.js" defer></script>
+<script type="module" src="js/profile.js" defer></script>
+<script src="js/parallax.js" defer></script>
+<script type="module" src="js/authGuard.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="fog-layer"></div>
+
+<header>
+
+<div class="profile">
+<img src="assets/default-profile.png" id="navProfilePic" alt="Profile" onclick="openProfile()">
+</div>
+
+<h1 class="logo">Break Point Mc</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="store.html">Store</a>
+<a href="cart.html">Cart</a>
+</nav>
+
+</header>
+
+<!-- Side Panel -->
+<div class="sidepanel" id="sidepanel">
+
+<div class="panel-top" id="profileBanner">
+<span class="close" onclick="closePanel()">✕</span>
+
+<img id="panelProfilePic" class="profile-pic"
+src="https://mc-heads.net/avatar/Steve" alt="Player Avatar">
+
+<h3 id="usernameDisplay">Player</h3>
+</div>
+
+<div class="panel-menu">
+
+<div class="panel-item" onclick="window.location.href='account.html'">
+<span>Account</span>
+<span>›</span>
+</div>
+
+<div class="panel-item" onclick="window.location.href='orders.html'">
+<span>Order History</span>
+<span>›</span>
+</div>
+
+</div>
+
+<div class="panel-bottom">
+<button onclick="closePanel()">Close</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+
+<h2>Welcome to BreakPoint Server</h2>
+
+<p class="hero-intro">
+🌟 <b>BREAKPOINT MC STORE</b> – Your ultimate gateway to domination on BreakPoint MC.
+</p>
+
+<p class="hero-desc">
+Welcome, warriors and builders, to the epicenter of power and prestige.  
+The BreakPoint MC Store is where dreams of supremacy become reality through
+our powerful selection of rewards designed to enhance your adventure.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<h3>🎁 Crates</h3>
+<p>Mystery loot boxes packed with rare surprises and epic rewards.</p>
+</div>
+
+<div class="feature">
+<h3>👑 Premium Ranks</h3>
+<p>Elite status with custom perks and exclusive abilities.</p>
+</div>
+
+<div class="feature">
+<h3>🕊 Fly For Few Minutes</h3>
+<p>Temporary flight access to soar above the action.</p>
+</div>
+
+<div class="feature">
+<h3>💰 Money</h3>
+<p>Buy in-game cash to boost your economy instantly.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Server Info -->
+<section class="server">
+<h2 class="ip">play.breakpointmc.com</h2>
+<p>Players Online: <span id="players">0</span></p>
+</section>
+
+<!-- Buttons -->
+<div class="buttons">
+
+<a class="btn store" href="store.html">
+<img src="https://cdn-icons-png.flaticon.com/512/263/263142.png" width="18" alt="">
+Visit Store
+</a>
+
+<a class="btn discord" href="https://discord.gg/yourserver">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" width="18" alt="">
+Join Discord
+</a>
+
+<a class="btn youtube" href="https://youtube.com">
+<img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="18" alt="">
+YouTube Channel
+</a>
+
+</div>
+
+</body>
+</html>

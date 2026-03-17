@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Login | Break Point MC</title>
+
+    <link rel="stylesheet" href="css/login.css">
+
+    <!-- JS Modules -->
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/auth.js"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="auth-box">
+
+    <h2 id="formTitle">Login</h2>
+
+    <input id="email" type="email" placeholder="Email" required>
+
+    <input id="password" type="password" placeholder="Password" required>
+
+    <button id="loginBtn">Login</button>
+
+    <p class="switch">
+        Don't have an account?
+        <span id="showRegisterBtn">Register</span>
+    </p>
+
+    <p class="switch hidden" id="loginSwitch">
+        Already have an account?
+        <span id="showLoginBtn">Login</span>
+    </p>
+
+</div>
+
+<!-- JS Fix: Add event listeners instead of inline onclick -->
+<script type="module">
+    import { login, showRegister, showLogin } from './js/auth.js';
+
+    document.getElementById("loginBtn").addEventListener("click", login);
+    document.getElementById("showRegisterBtn").addEventListener("click", showRegister);
+    document.getElementById("showLoginBtn").addEventListener("click", showLogin);
+</script>
+
+</body>
+</html>
